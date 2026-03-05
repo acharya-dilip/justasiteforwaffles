@@ -1,0 +1,312 @@
+/* Global reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Theme tokens */
+:root {
+  --bg: #0e1117;
+  --surface: #161b22;
+  --nav-bg: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --heading: #ffffff;
+  --accent: #57a773;
+  --accent-soft: #57a773;
+  --accent-glow: rgba(87, 167, 115, 0.15);
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 80px;
+
+  --nav-height: 56px;
+  --content-width: 800px;
+  --radius: 10px;
+  --transition: 200ms ease;
+}
+
+html[data-theme="light"] {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --nav-bg: #ffffff;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #57606a;
+  --heading: #0f172a;
+  --accent: #2f855a;
+  --accent-soft: #2f855a;
+  --accent-glow: rgba(47, 133, 90, 0.15);
+}
+
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
+/* Top navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xl);
+  height: var(--nav-height);
+  padding: 0 var(--space-lg);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: none;
+}
+
+.nav-menu {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.nav-menu a {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.nav-menu a:hover {
+  opacity: 0.8;
+  color: var(--accent-soft);
+}
+
+/* Page layout */
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+section {
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+section:last-child {
+  padding-bottom: var(--space-xl);
+}
+
+/* Text styles */
+h1 {
+  color: var(--accent);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+h1::before {
+  content: none;
+}
+
+p {
+  max-width: 60ch;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+section p {
+  width: 100%;
+  max-width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+
+html[data-theme="light"] section p {
+  background: #eef2f6;
+}
+
+/* Lists */
+ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  list-style: none;
+  text-align: left;
+}
+
+li {
+  position: relative;
+  padding-left: var(--space-lg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+li::before {
+  content: "»";
+  position: absolute;
+  left: var(--space-sm);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Media */
+section img:not(#nvim_logo):not(#meme) {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Buttons */
+button {
+  display: inline-flex;
+  padding: var(--space-xs);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#nvim_logo {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius);
+  transition: opacity var(--transition);
+}
+
+#nvim_button {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#nvim_button,
+#nvim_button:hover {
+  border: none;
+  box-shadow: none;
+}
+
+#nvim_button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#nvim_button:hover #nvim_logo {
+  opacity: 0.8;
+}
+
+button:has(#meme) {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  padding: 0;
+  overflow: hidden;
+}
+
+#meme {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity var(--transition);
+}
+
+button:has(#meme):hover #meme {
+  opacity: 0.85;
+}
+
+/* Small UI details */
+::selection {
+  background: var(--accent-glow);
+  color: var(--heading);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  main {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  section {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .nav-menu {
+    gap: var(--space-md);
+  }
+}
